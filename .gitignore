@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-journal
+server.out
+server.err
+server.pid
+*.token
+bundles/
+.env

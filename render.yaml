@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: godeep-selfhost-api-execute-west1
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn godeep_api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.0"
+      - key: GODEEP_JWT_SECRET
+        generateValue: true
+      - key: GODEEP_TOKEN_TTL
+        value: "3600"
+      - key: GODEEP_DB_URL
+        value: "sqlite+aiosqlite:////tmp/godeep.db"
